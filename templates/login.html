@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050b1a">
+<title>DBC GLORY — Sign In &amp; Register</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Orbitron:wght@700;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+<style>
+:root{
+  --bg0:#030712;
+  --bg1:#071127;
+  --card:rgba(11,22,48,.82);
+  --card-solid:#0b1630;
+  --line:rgba(56,189,248,.16);
+  --line-strong:rgba(56,189,248,.34);
+  --text:#f0f6ff;
+  --dim:#9db4d6;
+  --muted:#647b9e;
+  --blue:#2563eb;
+  --blue2:#3b82f6;
+  --cyan:#38bdf8;
+  --aqua:#06b6d4;
+  --ok:#34d399;
+  --warn:#fbbf24;
+  --err:#fb7185;
+}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark;min-height:100%}
+body{
+  min-height:100svh;
+  background:var(--bg0);
+  color:var(--text);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:max(20px,env(safe-area-inset-top)) 16px max(20px,env(safe-area-inset-bottom));
+  position:relative;
+  overflow-x:hidden;
+}
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse 75% 55% at 15% 10%,rgba(37,99,235,.32),transparent 58%),
+    radial-gradient(ellipse 65% 50% at 88% 88%,rgba(6,182,212,.24),transparent 55%),
+    radial-gradient(ellipse 45% 40% at 72% 14%,rgba(56,189,248,.16),transparent 55%),
+    linear-gradient(155deg,#030712 0%,#061024 52%,#040a18 100%);
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(56,189,248,.045) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,189,248,.045) 1px,transparent 1px);
+  background-size:38px 38px;
+  mask-image:radial-gradient(ellipse at center,black 40%,transparent 92%);
+}
+.orb{
+  position:fixed;
+  border-radius:50%;
+  filter:blur(70px);
+  pointer-events:none;
+  z-index:0;
+  opacity:.42;
+  animation:floatOrb 14s ease-in-out infinite alternate;
+}
+.orb-1{width:320px;height:320px;background:#1d4ed8;top:-90px;left:-70px}
+.orb-2{width:280px;height:280px;background:#0891b2;bottom:-80px;right:-60px;animation-delay:-6s}
+@keyframes floatOrb{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(24px,-20px,0) scale(1.08)}
+}
+
+.wrap{
+  position:relative;
+  z-index:2;
+  width:100%;
+  max-width:440px;
+}
+.card{
+  width:100%;
+  padding:32px 28px 26px;
+  border-radius:26px;
+  background:linear-gradient(160deg,rgba(14,29,62,.88),rgba(7,14,32,.95));
+  border:1px solid var(--line-strong);
+  box-shadow:0 32px 90px rgba(0,0,0,.65),inset 0 1px 0 rgba(186,230,253,.16),0 0 45px rgba(37,99,235,.15);
+  backdrop-filter:blur(22px);
+  -webkit-backdrop-filter:blur(22px);
+  animation:cardIn .5s cubic-bezier(.2,.8,.2,1) both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(.985)}to{opacity:1;transform:none}}
+
+.logo-row{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.logo-box{
+  width:54px;height:54px;border-radius:16px;flex:none;
+  overflow:hidden;
+  background:linear-gradient(135deg,#0f2757,#1d4ed8);
+  border:1px solid rgba(125,211,252,.4);
+  box-shadow:0 10px 28px rgba(37,99,235,.35),inset 0 1px rgba(255,255,255,.25);
+}
+.logo-box img{width:100%;height:100%;object-fit:cover;display:block}
+.brand-name{
+  font-family:'Orbitron',sans-serif;
+  font-size:21px;font-weight:900;letter-spacing:1.8px;color:#fff;
+}
+.brand-name span{color:var(--cyan)}
+.brand-sub{
+  color:var(--dim);font-size:11px;letter-spacing:1.4px;text-transform:uppercase;font-weight:700;margin-top:4px;
+}
+
+.rate-strip{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;
+  padding:10px 13px;border-radius:14px;margin-bottom:18px;
+  background:rgba(37,99,235,.14);border:1px solid rgba(56,189,248,.24);
+  font-size:12px;color:#dbeafe;font-weight:600;
+}
+.rate-strip b{color:var(--cyan);font-weight:800}
+.rate-badge{
+  padding:4px 9px;border-radius:99px;
+  background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.35);
+  color:#bae6fd;font-size:11px;font-weight:800;white-space:nowrap;
+}
+
+.tabs{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;
+  padding:5px;border-radius:14px;
+  background:rgba(4,9,22,.78);
+  border:1px solid var(--line);
+  margin-bottom:18px;
+}
+.tab{
+  min-height:44px;border:0;border-radius:10px;
+  background:transparent;color:var(--dim);
+  font-size:12.5px;font-weight:800;letter-spacing:.9px;text-transform:uppercase;
+  cursor:pointer;transition:.2s;
+  display:flex;align-items:center;justify-content:center;gap:7px;
+}
+.tab:hover:not(:disabled){color:#fff;background:rgba(56,189,248,.09)}
+.tab.active{
+  color:#fff;
+  background:linear-gradient(120deg,var(--blue),var(--aqua));
+  box-shadow:0 6px 20px rgba(37,99,235,.38),inset 0 1px rgba(255,255,255,.3);
+}
+.tab.closed{opacity:.65}
+
+.reg-closed-box{
+  display:none;
+  padding:14px;border-radius:14px;margin-bottom:14px;
+  background:rgba(244,63,94,.11);border:1px solid rgba(251,113,133,.32);
+  color:#fecdd3;font-size:12.5px;line-height:1.55;
+}
+.reg-closed-box.show{display:block}
+.reg-closed-box a{color:var(--cyan);font-weight:700;text-decoration:none}
+
+.field{position:relative;margin-bottom:12px}
+.field-label{display:none;font-size:11px;font-weight:700;color:var(--dim);margin:0 0 5px 2px}
+.field-wrap{position:relative}
+.field-wrap i.lead{
+  position:absolute;left:15px;top:50%;transform:translateY(-50%);
+  color:var(--muted);font-size:14px;pointer-events:none;transition:.2s;
+}
+.field input{
+  width:100%;height:48px;padding:0 44px 0 43px;
+  border-radius:13px;border:1px solid var(--line);
+  background:rgba(4,9,22,.82);color:#fff;
+  font-size:15px;outline:none;transition:.2s;
+}
+.field input::placeholder{color:var(--muted)}
+.field input:focus{
+  border-color:var(--cyan);
+  box-shadow:0 0 0 3px rgba(56,189,248,.16);
+}
+.field input:focus + i.lead,
+.field-wrap:focus-within i.lead{color:var(--cyan)}
+.pw-eye{
+  position:absolute;right:8px;top:50%;transform:translateY(-50%);
+  width:34px;height:34px;border:0;border-radius:9px;
+  background:transparent;color:var(--dim);cursor:pointer;
+  display:grid;place-items:center;
+}
+.pw-eye:hover{background:rgba(56,189,248,.12);color:#fff}
+
+.hint-text{
+  display:none;
+  font-size:11.5px;color:var(--dim);margin:-4px 0 12px 2px;line-height:1.45;
+}
+.hint-text.show{display:block}
+
+.btn{
+  width:100%;min-height:50px;margin-top:6px;border:0;border-radius:14px;cursor:pointer;
+  font-size:13.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;
+  color:#fff;
+  background:linear-gradient(120deg,var(--blue) 0%,var(--blue2) 50%,var(--aqua) 100%);
+  box-shadow:0 12px 30px rgba(37,99,235,.38),inset 0 1px rgba(255,255,255,.28);
+  transition:.2s;display:flex;align-items:center;justify-content:center;gap:8px;
+}
+.btn:hover:not(:disabled){transform:translateY(-1px);box-shadow:0 16px 36px rgba(56,189,248,.34)}
+.btn:active:not(:disabled){transform:scale(.99)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.err{
+  min-height:18px;text-align:center;margin-top:11px;
+  color:var(--err);font-size:12.5px;font-weight:700;line-height:1.4;
+}
+.ok-msg{color:var(--ok)}
+
+.support-bar{
+  margin-top:18px;padding-top:15px;border-top:1px solid var(--line);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+}
+.support-link{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 12px;border-radius:10px;
+  background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.24);
+  color:#bae6fd;font-size:12px;font-weight:700;text-decoration:none;transition:.15s;
+}
+.support-link:hover{background:rgba(56,189,248,.18);border-color:var(--cyan);color:#fff}
+.foot-tag{font-size:10.5px;color:var(--muted);font-weight:700;letter-spacing:1px;text-transform:uppercase}
+
+#name-field,#confirm-field{display:none}
+
+@media(max-width:520px){
+  .orb{display:none}
+  .card{
+    padding:26px 20px 22px;border-radius:22px;
+    background:rgba(10,20,44,.96);backdrop-filter:none;-webkit-backdrop-filter:none;
+  }
+  .field input{height:50px;font-size:16px}
+  .brand-name{font-size:19px}
+}
+</style>
+</head>
+<body>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="wrap">
+  <div class="card">
+    <div class="logo-row">
+      <div class="logo-box"><img src="/assets/logo.png" alt="DBC Glory"></div>
+      <div>
+        <div class="brand-name">DBC <span>GLORY</span></div>
+        <div class="brand-sub">BR Rank Guild Control System</div>
+      </div>
+    </div>
+
+    <div class="rate-strip">
+      <span><i class="fa-solid fa-bolt" style="color:var(--cyan);margin-right:6px"></i>1 Credit = <b>1 Squad (4 Bots)</b></span>
+      <span class="rate-badge" id="price-badge">20 RS / Credit</span>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab active" id="tab-login" onclick="switchTab('login',this)"><i class="fa-solid fa-right-to-bracket"></i>Login</button>
+      <button type="button" class="tab" id="tab-register" onclick="switchTab('register',this)"><i class="fa-solid fa-user-plus"></i>Sign Up</button>
+    </div>
+
+    <div class="reg-closed-box" id="reg-closed-box">
+      <i class="fa-solid fa-lock" style="margin-right:6px"></i>
+      <b>Registration is currently closed by Admin.</b><br>
+      Need an account? Contact support at <a id="reg-support-link" href="https://t.me/AVI_CODEXX" target="_blank" rel="noopener">t.me/AVI_CODEXX</a>.
+    </div>
+
+    <form id="auth-form" onsubmit="submitForm(event)">
+      <div class="field" id="name-field">
+        <div class="field-wrap">
+          <i class="fa-solid fa-id-card lead"></i>
+          <input id="fullname" type="text" placeholder="Full Name (e.g. Rahim Hasan)" autocomplete="name">
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-wrap">
+          <i class="fa-solid fa-user lead"></i>
+          <input id="username" type="text" placeholder="Username (letters, numbers, _)" autocomplete="username" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <div class="field-wrap">
+          <i class="fa-solid fa-lock lead"></i>
+          <input id="password" type="password" placeholder="Password" autocomplete="current-password" required>
+          <button type="button" class="pw-eye" onclick="togglePw('password',this)" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+
+      <div class="field" id="confirm-field">
+        <div class="field-wrap">
+          <i class="fa-solid fa-shield-halved lead"></i>
+          <input id="confirm" type="password" placeholder="Confirm Password" autocomplete="new-password">
+          <button type="button" class="pw-eye" onclick="togglePw('confirm',this)" aria-label="Show password"><i class="fa-solid fa-eye"></i></button>
+        </div>
+      </div>
+
+      <div class="hint-text" id="reg-hint">
+        Enter your Full Name, Username (3-24 chars), and Password (min 4 chars).
+      </div>
+
+      <div id="err" class="err" role="alert"></div>
+
+      <button class="btn" type="submit" id="submit-btn">
+        <i class="fa-solid fa-right-to-bracket"></i><span>Sign In</span>
+      </button>
+    </form>
+
+    <div class="support-bar">
+      <a class="support-link" id="support-link" href="https://t.me/AVI_CODEXX" target="_blank" rel="noopener">
+        <i class="fa-brands fa-telegram"></i><span>Support: t.me/AVI_CODEXX</span>
+      </a>
+      <span class="foot-tag">DBC SYSTEM</span>
+    </div>
+  </div>
+</div>
+
+<script>
+let mode = "login";
+let registrationEnabled = true;
+
+function togglePw(id, btn){
+  const inp = document.getElementById(id);
+  if(!inp) return;
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  btn.innerHTML = show ? '<i class="fa-solid fa-eye-slash"></i>' : '<i class="fa-solid fa-eye"></i>';
+}
+
+function switchTab(m, btn){
+  mode = m;
+  document.querySelectorAll(".tab").forEach(t=>t.classList.remove("active"));
+  if(btn) btn.classList.add("active");
+  const isReg = m === "register";
+  document.getElementById("name-field").style.display = isReg ? "block" : "none";
+  document.getElementById("confirm-field").style.display = isReg ? "block" : "none";
+  document.getElementById("reg-hint").classList.toggle("show", isReg && registrationEnabled);
+  document.getElementById("reg-closed-box").classList.toggle("show", isReg && !registrationEnabled);
+  document.getElementById("fullname").required = isReg;
+  document.getElementById("password").setAttribute("autocomplete", isReg ? "new-password" : "current-password");
+  const sBtn = document.getElementById("submit-btn");
+  sBtn.disabled = isReg && !registrationEnabled;
+  sBtn.innerHTML = isReg
+    ? '<i class="fa-solid fa-user-plus"></i><span>Create Account</span>'
+    : '<i class="fa-solid fa-right-to-bracket"></i><span>Sign In</span>';
+  const err = document.getElementById("err");
+  err.className = "err";
+  err.innerText = "";
+  document.getElementById("confirm").value = "";
+}
+
+async function loadPublicConfig(){
+  try{
+    const r = await fetch("/api/public/config");
+    if(!r.ok) return;
+    const d = await r.json();
+    if(!d.ok) return;
+    registrationEnabled = d.registration_enabled !== false;
+    const price = Number(d.credit_price || 20);
+    const curr = d.currency || "RS";
+    document.getElementById("price-badge").innerText = `${price} ${curr} / Credit`;
+    if(d.support_telegram){
+      document.getElementById("support-link").href = d.support_telegram;
+      document.getElementById("reg-support-link").href = d.support_telegram;
+    }
+    if(!registrationEnabled){
+      const regTab = document.getElementById("tab-register");
+      regTab.classList.add("closed");
+      regTab.innerHTML = '<i class="fa-solid fa-lock"></i>Sign Up Closed';
+      if(mode === "register"){
+        document.getElementById("reg-closed-box").classList.add("show");
+        document.getElementById("submit-btn").disabled = true;
+      }
+    }
+  }catch(_){}
+}
+
+async function checkAlreadyLoggedIn(){
+  try{
+    const r = await fetch("/api/auth/me");
+    const d = await r.json();
+    if(d && d.ok){
+      location.href = "/dashboard";
+    }
+  }catch(_){}
+}
+
+async function submitForm(e){
+  e.preventDefault();
+  const name = document.getElementById("fullname").value.trim();
+  const username = document.getElementById("username").value.trim().toLowerCase();
+  const password = document.getElementById("password").value;
+  const err = document.getElementById("err");
+  const btn = document.getElementById("submit-btn");
+  err.className = "err";
+  err.innerText = "";
+
+  if(mode === "register"){
+    if(!registrationEnabled){
+      err.innerText = "Registration is closed by Admin. Contact t.me/AVI_CODEXX";
+      return;
+    }
+    if(name.length < 2 || name.length > 50){
+      err.innerText = "Please enter your full name (2-50 characters)";
+      return;
+    }
+    if(!/^[a-z0-9_]{3,24}$/.test(username)){
+      err.innerText = "Username must be 3-24 chars (letters, numbers, _)";
+      return;
+    }
+    if(password.length < 4){
+      err.innerText = "Password must be at least 4 characters";
+      return;
+    }
+    const confirm = document.getElementById("confirm").value;
+    if(password !== confirm){
+      err.innerText = "Passwords do not match!";
+      return;
+    }
+  }
+
+  btn.disabled = true;
+  const oldHtml = btn.innerHTML;
+  btn.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i><span>Please wait...</span>';
+
+  try{
+    const payload = mode === "register" ? {name, username, password} : {username, password};
+    const r = await fetch("/api/auth/" + mode, {
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body: JSON.stringify(payload)
+    });
+    const d = await r.json();
+    if(d.ok){
+      if(mode === "register"){
+        err.className = "err ok-msg";
+        err.innerText = "Account created! Signing you in...";
+        const r2 = await fetch("/api/auth/login", {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body: JSON.stringify({username, password})
+        });
+        const d2 = await r2.json();
+        if(d2.ok){ location.href = "/dashboard"; return; }
+      } else {
+        location.href = "/dashboard"; return;
+      }
+    }
+    if(r.status === 403 || String(d.error||"").toLowerCase().includes("closed")){
+      registrationEnabled = false;
+      document.getElementById("reg-closed-box").classList.add("show");
+    }
+    err.innerText = d.error || "Authentication failed";
+  }catch(_){
+    err.innerText = "Network error. Please try again.";
+  }finally{
+    btn.disabled = (mode === "register" && !registrationEnabled);
+    btn.innerHTML = oldHtml;
+  }
+}
+
+loadPublicConfig();
+checkAlreadyLoggedIn();
+</script>
+</body>
+</html>
